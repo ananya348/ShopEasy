@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ShopEasy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/014/890/010/small_2x/shopping-cart-logo-design-shopping-logo-design-on-line-shopping-app-icon-free-vector.jpg" >
+
+        <span>ShopEasy</span>
+    </div>
+
+    <input type="text" id="search" placeholder="Search products..." />
+
+    <!-- 🌙 DARK MODE BUTTON -->
+    <button onclick="toggleTheme()" class="dark-btn">🌙</button>
+
+    <a href="login.html">
+        <button class="login-btn">Login</button>
+    </a>
+
+    <div class="cart-icon">
+        🛒 <span id="cart-count">0</span>
+    </div>
+
+    <div id="userBox"></div>
+</div>
+<a href="wishlist.html">
+    <button>❤️ Wishlist</button>
+</a>
+
+<!-- CATEGORY -->
+<div class="categories">
+    <button onclick="filterCategory('all')">All</button>
+    <button onclick="filterCategory('electronics')">Electronics</button>
+    <button onclick="filterCategory('jewelery')">Jewellery</button>
+</div>
+
+<!-- CAROUSEL -->
+<div class="banner">
+    <div class="slides" id="slides">
+        <div class="slide">
+        <img src ="https://i.pinimg.com/474x/92/35/51/92355126cd4c5093e1d586f0f5da7070.jpg">
+        </div>
+        <div class="slide">
+        <img src="https://img.freepik.com/premium-photo/creative-beautiful-girl-holding-shopping-bags-put-hand-her-mouth-while-looking-camera-high-quality-photo_2831-10044.jpg">
+        </div>
+        <div class="slide">
+            <img src ="https://thumbs.dreamstime.com/b/small-kids-heavy-shopping-bags-big-sale-presents-happy-shopaholic-children-little-girls-care-packages-free-jump-summer-177002773.jpg">
+    </div>
+        <div class="slide">
+            <img src="https://img.freepik.com/premium-photo/man-is-holding-red-shopping-bags-yellow-wall-concept-shopping-supermarket-gifts_230311-8180.jpg">
+        </div>
+        <div class="slide">
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/055/166/950/small/big-shopping-concept-overjoyed-arab-family-of-three-jumping-with-lots-of-shopper-bags-over-yellow-studio-background-middle-eastern-parents-and-little-daughter-enjoying-seasonal-sales-full-length-photo.jpg">
+        </div>
+        <div class="slide">
+            <img src="https://play-lh.googleusercontent.com/IgoLPrjg2fdIX_KX1T5WXjSY2QJvrZuit4yAsLPYEG54_pJwWNHZAUtxYWSqt434RLg">
+        </div>
+
+    <button class="prev" onclick="prevSlide()">⬅️</button>
+    <button class="next" onclick="nextSlide()">➡️</button>
+</div>
+<div class="dots" id="dots"></div>
+</div>
+<div class="filters">
+
+    <select id="genderFilter" onchange="applyFilters()">
+        <option value="all">All</option>
+        <option value="men">Men</option>
+        <option value="women">Women</option>
+    </select>
+
+    <select id="colorFilter" onchange="applyFilters()">
+        <option value="all">All Colors</option>
+        <option value="red">Red</option>
+        <option value="blue">Blue</option>
+        <option value="black">Black</option>
+    </select>
+
+    <select id="sizeFilter" onchange="applyFilters()">
+        <option value="all">All Sizes</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+    </select>
+
+</div>
+
+<!-- PRODUCTS -->
+<div id="products"></div>
+
+<!-- CART -->
+<h2>Cart</h2>
+<div id="cart"></div>
+<h3 id="total"></h3>
+
+<a href="checkout.html">
+    <button>Go to Checkout</button>
+</a>
+<a href="payment.html">
+    <button>Proceed to Payment</button>
+</a>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+    <div class="popup-content">
+        <span onclick="closePopup()">❌</span>
+        <div id="popup-body"></div>
+    </div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>

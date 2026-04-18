@@ -1,0 +1,662 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f4f6ff;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #6a11cb, #ff3cac);
+    padding: 12px;
+    color: white;
+}
+
+#search {
+    width: 35%;
+    padding: 8px;
+    border-radius: 20px;
+    border: none;
+}
+
+.login-btn, .dark-btn {
+    margin: 0 5px;
+    padding: 6px 10px;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+}
+
+.login-btn {
+    background: blueviolet;
+}
+
+/* CATEGORY */
+.categories {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background: white;
+}
+
+.banner {
+    position: relative;
+    overflow: hidden;
+    margin: 10px;
+    border-radius: 12px;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+}
+
+.slide {
+    min-width: 100%;
+}
+
+.slide img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+/* buttons */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.4);
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* dots */
+.dots {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+}
+
+.dots span {
+    height: 10px;
+    width: 10px;
+    margin: 4px;
+    display: inline-block;
+    background: white;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.active-dot {
+    background: red;
+}
+
+/* PRODUCTS */
+#products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* POPUP */
+.popup {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+}
+
+.popup-content {
+    background: white;
+    width: 300px;
+    margin: 10% auto;
+    padding: 20px;
+}
+
+/* 🌙 DARK MODE */
+body.dark {
+    background: #0f0f1a;
+    color: white;
+}
+
+body.dark .navbar {
+    background: linear-gradient(135deg, #111, #333);
+}
+
+body.dark .card {
+    background: #1c1c2e;
+    color: white;
+}
+
+body.dark .categories {
+    background: #1c1c2e;
+}
+
+body.dark .popup-content {
+    background: #1c1c2e;
+    color: white;
+}
+/* 🌈 LOGIN PAGE BACKGROUND */
+.login-body {
+    background: linear-gradient(135deg, #6a11cb, #ff3cac);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 🧾 LOGIN CARD */
+.login-container {
+    background: white;
+    padding: 25px;
+    width: 320px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: pop 0.5s ease;
+}
+
+/* inputs */
+.login-container input,
+.login-container textarea {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    outline: none;
+}
+
+/* button */
+.login-container button {
+    background: linear-gradient(135deg, #6a11cb, #ff3cac);
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 95%;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-container button:hover {
+    transform: scale(1.05);
+}
+
+/* animation */
+@keyframes pop {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+/* 💳 PAYMENT PAGE */
+.payment-container {
+    max-width: 600px;
+    margin: 40px auto;
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+}
+
+.payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* CARD */
+.pay-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.pay-card:hover {
+    transform: scale(1.03);
+}
+
+/* highlight selection */
+.pay-card.active {
+    border: 2px solid #6a11cb;
+}
+
+/* BUTTON */
+.pay-btn {
+    margin-top: 20px;
+    background: linear-gradient(135deg, #6a11cb, #ff3cac);
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* 🌈 GLOBAL BUTTON SYSTEM (APPLIES TO ALL BUTTONS) */
+button {
+    background: linear-gradient(135deg, #6a11cb, #ff3cac);
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+}
+
+/* hover effect */
+button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 60, 172, 0.4);
+}
+
+/* click effect */
+button:active {
+    transform: scale(0.95);
+}
+/* 🛒 CART CARD */
+.cart-card {
+    display: flex;
+    gap: 15px;
+    background: white;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 12px;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* INFO */
+.cart-info {
+    flex: 1;
+}
+
+/* QTY BOX */
+.qty-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.qty-box button {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+/* REMOVE BUTTON */
+.remove-btn {
+    margin-top: 8px;
+    background: linear-gradient(135deg, #ff4d4d, #ff0000);
+}
+/* wishlist cards reuse */
+.card {
+    background: white;
+    padding: 12px;
+    margin: 10px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card img {
+    border-radius: 10px;
+}
+/* 🔥 NAVBAR MAIN */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background: linear-gradient(270deg, #6a11cb, #ff3cac, #00c6ff);
+    background-size: 600% 600%;
+    animation: gradientMove 8s ease infinite;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* 🌈 ANIMATED GRADIENT */
+@keyframes gradientMove {
+    0% { background-position: 0% }
+    50% { background-position: 100% }
+    100% { background-position: 0% }
+}
+
+/* 🏷 LOGO */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 35px;
+    filter: drop-shadow(0 0 5px white);
+}
+
+/* SEARCH */
+#search {
+    width: 35%;
+    padding: 10px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+}
+
+/* ACTIONS */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* LINKS */
+.nav-link {
+    color: white;
+    text-decoration: none;
+    position: relative;
+}
+
+/* underline animation */
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0%;
+    height: 2px;
+    background: white;
+    transition: 0.3s;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* CART */
+.cart-icon {
+    background: rgba(255,255,255,0.2);
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.cart-icon:hover {
+    transform: scale(1.1);
+}
+
+/* BUTTONS already styled earlier */
+/* 🧾 CHECKOUT PAGE */
+.checkout-container {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+/* CARD */
+.checkout-card {
+    background: white;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* BUTTON */
+.checkout-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+/* ITEM */
+.checkout-item {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0;
+}
+
+/* DARK MODE SUPPORT */
+body.dark .checkout-card {
+    background: #1c1c2e;
+    color: white;
+}
+/* checkout inputs */
+.checkout-card input,
+.checkout-card textarea {
+    width: 95%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+/* focus effect */
+.checkout-card input:focus,
+.checkout-card textarea:focus {
+    border-color: #6a11cb;
+    box-shadow: 0 0 5px rgba(106,17,203,0.3);
+}
+/* 📦 TRACKER */
+.tracker-container {
+    max-width: 600px;
+    margin: 50px auto;
+    text-align: center;
+}
+
+/* timeline */
+.timeline {
+    margin-top: 30px;
+}
+
+/* steps */
+.step {
+    padding: 12px;
+    margin: 10px 0;
+    background: #ddd;
+    border-radius: 10px;
+    transition: 0.4s;
+}
+
+/* active step */
+.step.active {
+    background: linear-gradient(135deg, #6a11cb, #ff3cac);
+    color: white;
+    transform: scale(1.05);
+}
+
+/* dark mode */
+body.dark .step {
+    background: #2a2a3d;
+}
+#orderID {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-top: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+button {
+    margin-top: 10px;
+}
+/* FILTER BAR */
+.filters {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    background: white;
+    justify-content: center;
+}
+
+.filters select {
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+/* 🔥 BIG LOGO */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+/* 🖼 ICON */
+.logo img {
+    width: 50px; /* bigger */
+    transition: 0.3s;
+    filter: drop-shadow(0 0 8px rgba(255,255,255,0.8));
+}
+
+/* 📝 TEXT */
+.logo-text {
+    font-size: 26px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #fff, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ✨ HOVER EFFECT */
+.logo:hover img {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.logo:hover .logo-text {
+    text-shadow: 0 0 10px #fff, 0 0 20px #ffd700;
+}
+/* 🎬 SPLASH SCREEN */
+.splash-body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #6a11cb, #ff3cac);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* container */
+.splash-screen {
+    text-align: center;
+    color: white;
+}
+
+/* logo */
+.splash-logo img {
+    width: 90px;
+    animation: zoom 1.2s ease;
+}
+
+/* text */
+.splash-logo h1 {
+    font-size: 40px;
+    margin-top: 10px;
+    letter-spacing: 2px;
+    animation: fadeIn 1.5s ease;
+}
+
+/* animations */
+@keyframes zoom {
+    from {
+        transform: scale(0.5) rotate(-20deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+/* enter button */
+#enterBtn {
+    display: none;
+    margin-top: 20px;
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: none;
+    background: white;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    animation: fadeIn 1s ease;
+}
+
+#enterBtn:hover {
+    transform: scale(1.1);
+}
+/* FIX CAROUSEL IMAGE */
+.slide img {
+    width: 40%;
+    height: auto; /* ✅ important */
+    object-fit: contain; /* shows full image */
+    border-radius: 12px;
+}
+.banner {
+    position: relative;
+    overflow: hidden;
+    margin: 10px;
+    border-radius: 12px;
+
+    /* 🌄 BACKGROUND IMAGE */
+    background: url("https://media.istockphoto.com/id/1667194871/vector/mega-sale-special-offer-neon-100-off-sale-banner-sign-board-promotion-vector-illustration.jpg?s=612x612&w=0&k=20&c=7lOoZqFnK7tT39k1wxzripLORrfzVAprh49lgIXOGuQ=") right center / cover no-repeat;
+    background-position: right center;
+    background-size: 100%;
+}
+.banner-img {
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4));
+}
+.slide::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0,0,0,0.3), transparent);
+}

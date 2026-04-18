@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Tracking</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div class="tracker-container">
+
+    <h2>📦 Track Your Order</h2>
+    <h3 id="orderID"></h3>
+    <div class="timeline">
+        <input id="trackInput" placeholder="Enter Order ID">
+        <button onclick="downloadInvoice()">📄 Download Invoice</button>
+        <button onclick="trackOrder()">Track</button>
+        <div class="step" id="step1">🛒 Order Placed</div>
+        <div class="step" id="step2">📦 Packed</div>
+        <div class="step" id="step3">🚚 Shipped</div>
+        <div class="step" id="step4">🏠 Out for Delivery</div>
+        <div class="step" id="step5">✅ Delivered</div>
+
+    </div>
+
+</div>
+
+<script src="tracker.js"></script>
+</body>
+</html>

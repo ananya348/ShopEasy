@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="payment-container">
+
+    <h2>💳 Choose Payment Method</h2>
+
+    <!-- ORDER SUMMARY -->
+    <div class="summary" id="summary"></div>
+
+    <!-- PAYMENT OPTIONS -->
+    <div class="payment-options">
+
+        <div class="pay-card upi" onclick="selectPayment('UPI')">
+            <h3>📱 UPI Payment</h3>
+            <p>GPay • PhonePe • Paytm</p>
+        </div>
+
+        <div class="pay-card netbank" onclick="selectPayment('NETBANKING')">
+            <h3>🏦 Net Banking</h3>
+            <p>All major banks supported</p>
+        </div>
+
+        <div class="pay-card cod" onclick="selectPayment('COD')">
+            <h3>📦 Cash on Delivery</h3>
+            <p>Pay when you receive</p>
+        </div>
+
+    </div>
+
+    <!-- CONFIRM -->
+    <button class="pay-btn" onclick="confirmPayment()">Place Order</button>
+
+</div>
+
+<script src="payment.js"></script>
+</body>
+</html>
